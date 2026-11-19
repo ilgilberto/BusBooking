@@ -15,7 +15,7 @@
     #BANNER
     <string name="delayMillisBanner" translatable="false">5000</string>
     <string name="baseUrlBanner" translatable="false">https://conoscenzacreativa.it/banner/imm</string>
-    <string name="linkUrlBanner" translatable="false">https://www.conoscenzacreativa.it/booksite/portfolio</string>
+    <string name="linkUrlBanner" translatable="false">https://www.conoscenzacreativa.it/mondodilibri</string>
     <string name="extensionImageBanner" translatable="false">.jpg</string>
     <string name="cacheLifeHours" translatable="false">24</string>
     <string name="widthImageBanner" translatable="false">1080</string>

@@ -25,6 +25,6 @@
 
     <string name="view_stops_on_map">View on map</string>
     <string name="map_title">Nearby stops map</string>
-    <string name="map_help">Tap a stop marker or its name to see its details. Blue: your location.</string>
+    <string name="map_help">Tap a stop marker or its name to see its details. Blue: your location. (TPER Data)</string>
     <string name="map_no_stops">No stops available on the map</string>
 </resources>

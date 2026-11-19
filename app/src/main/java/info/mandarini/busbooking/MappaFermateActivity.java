@@ -9,7 +9,6 @@ import android.graphics.Paint;
 import android.graphics.PointF;
 import android.graphics.RectF;
 import android.os.Bundle;
-import android.util.Log;
 import android.util.TypedValue;
 import android.view.MenuItem;
 import android.widget.TextView;
@@ -61,10 +60,8 @@ public class MappaFermateActivity extends AppCompatActivity {
     private static final String EXTRA_LON = "info.mandarini.busbooking.MAP_USER_LON";
     private static final String STYLE_URL = "https://tiles.openfreemap.org/styles/liberty";
 
-    // Identificatori del test C riuscito: stessa sorgente FeatureCollection,
-    // stesso CircleLayer, attivato passando da NONE a VISIBLE.
-    private static final String STOPS_SOURCE = "busbooking-test-collection-all";
-    private static final String STOPS_CIRCLES = "busbooking-test-circle-collection-all";
+    private static final String STOPS_SOURCE = "busbooking-collection-all";
+    private static final String STOPS_CIRCLES = "busbooking-circle-collection-all";
     private static final String LABELS_RIGHT_SOURCE = "busbooking-labels-right-source";
     private static final String LABELS_LEFT_SOURCE = "busbooking-labels-left-source";
     private static final String LABELS_RIGHT_LAYER = "busbooking-labels-right-layer";
@@ -187,8 +184,6 @@ public class MappaFermateActivity extends AppCompatActivity {
     }
 
     private void showStops(MapLibreMap map) {
-        // Manteniamo ESATTAMENTE la forma di creazione sorgente/cerchi
-        // del test C che ha restituito 10 feature su 10 renderizzate.
         List<Feature> all = new ArrayList<>();
         for (Fermata f : fermate) {
             all.add(makeFeature(f));
