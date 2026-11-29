@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bb_trip_following">Corsa in assistenza</string>
+    <string name="bb_trip_eta">Tempo stimato all’arrivo</string>
+    <string name="bb_trip_stop">Fermata di arrivo</string>
+    <string name="bb_trip_arriving">IN ARRIVO</string>
+    <string name="bb_trip_stop_detail">%1$s · %2$s</string>
+    <string name="bb_trip_banner">Apri Conoscenza Creativa</string>
+</resources>

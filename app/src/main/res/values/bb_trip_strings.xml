@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bb_trip_following">Following trip</string>
+    <string name="bb_trip_eta">Estimated time to arrival</string>
+    <string name="bb_trip_stop">Arrival stop</string>
+    <string name="bb_trip_arriving">ARRIVING</string>
+    <string name="bb_trip_timer_placeholder" translatable="false">--:--:--</string>
+    <string name="bb_trip_stop_detail">%1$s · %2$s</string>
+    <string name="bb_trip_banner">Open Conoscenza Creativa</string>
+</resources>

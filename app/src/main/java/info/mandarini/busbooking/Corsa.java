@@ -1,8 +1,8 @@
 package info.mandarini.busbooking;
 
 import android.content.Intent;
+import android.content.res.Configuration;
 import android.graphics.Color;
-import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
 import android.media.MediaPlayer;
 import android.net.Uri;
@@ -10,10 +10,8 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
-import android.util.DisplayMetrics;
 import android.util.Log;
 import android.view.View;
-import android.view.WindowMetrics;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -21,7 +19,12 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.constraintlayout.widget.ConstraintLayout;
+import androidx.core.content.ContextCompat;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
 
 import com.android.volley.Request;
 import com.android.volley.RequestQueue;
@@ -45,7 +48,6 @@ public class Corsa extends AppCompatActivity {
     public final static String LINEA_DETTAGLIO = "lineaD";
     public final static String AUTOBUS = "Autobus";
     public final static String FERMATA = "stop";
-    public static final int MAX_FERMATA_LENGTH = 20;
 
     public String linea;
     public String dettaglio;
@@ -78,34 +80,13 @@ public class Corsa extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        int width, height;
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            // API 30+
-            WindowMetrics metrics = getWindowManager().getCurrentWindowMetrics();
-            Rect bounds = metrics.getBounds();
-            width = bounds.width();
-            height = bounds.height();
-        } else {
-            // API < 30
-            DisplayMetrics displayMetrics = new DisplayMetrics();
-            getWindowManager().getDefaultDisplay().getMetrics(displayMetrics);
-            width = displayMetrics.widthPixels;
-            height = displayMetrics.heightPixels;
-        }
-
+        if (getSupportActionBar() != null) getSupportActionBar().hide();
+        WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
+        getWindow().setStatusBarColor(Color.TRANSPARENT);
+        getWindow().setNavigationBarColor(Color.TRANSPARENT);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) getWindow().setNavigationBarContrastEnforced(false);
         setContentView(R.layout.activity_corsa);
-
-        TextView myTextView = findViewById(R.id.timer);
-
-        ConstraintLayout.LayoutParams params =
-                (ConstraintLayout.LayoutParams) myTextView.getLayoutParams();
-
-        if (height<2000) {
-        // Valore tra 0.0 (alto) e 1.0 (basso), ad esempio:
-        params.verticalBias = 0f;}
-
-        myTextView.setLayoutParams(params);
+        configureInsets();
 
         Intent intent = getIntent();
         linea = intent.getExtras().getString(LINEA);
@@ -114,10 +95,17 @@ public class Corsa extends AppCompatActivity {
         fermata = intent.getExtras().getString(FERMATA);
         nomeFermata = intent.getExtras().getString(Linee.NOME);
         doveFermata = intent.getExtras().getString(Linee.DOVE);
-        TextView header = findViewById(R.id.descrizioneVeicoloInArrivo);
-        header.setText(dettaglio+"\n"+autobus);
+        applyCityHeader(findViewById(R.id.trip_root), intent);
+        ((TextView) findViewById(R.id.trip_line)).setText(StringUtils.defaultIfBlank(dettaglio, linea));
+        ((TextView) findViewById(R.id.descrizioneVeicoloInArrivo)).setText(autobus);
         TextView busStop = findViewById(R.id.fermata);
-        busStop.setText(getString(R.string.to)+ " "+fermata+"-"+cut(nomeFermata, MAX_FERMATA_LENGTH));
+        busStop.setText(StringUtils.isBlank(nomeFermata) ? fermata
+                : getString(R.string.bb_trip_stop_detail, fermata, nomeFermata));
+        TextView address = findViewById(R.id.trip_stop_address);
+        if (StringUtils.isNotBlank(doveFermata)) {
+            address.setText(doveFermata);
+            address.setVisibility(View.VISIBLE);
+        }
 
         this.arrivingSound = new MediaPlayer().create(this,R.raw.arrivo);
         this.updateSound = new MediaPlayer().create(this,R.raw.suono);
@@ -162,12 +150,7 @@ public class Corsa extends AppCompatActivity {
         extensionImageBanner = getString(R.string.extensionImageBanner);
         // gestione
         bannerImageView = findViewById(R.id.bannerImageView);
-        float density = getResources().getDisplayMetrics().density;
-        int withDp = Math.round(Integer.parseInt(getString(R.string.widthImageBanner))/density);
-        int heightDp = Math.round(Integer.parseInt(getString(R.string.heightImageBanner))/density);
-
-        bannerImageView.setMinimumWidth(withDp);
-        bannerImageView.setMinimumHeight(height);
+        configureBannerSize();
         bannerImageView.setOnClickListener(view -> {
             Intent browserIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(linkUrlBanner));
             view.getContext().startActivity(browserIntent);
@@ -177,11 +160,65 @@ public class Corsa extends AppCompatActivity {
     }
 
 
+    private void configureInsets() {
+        View root = findViewById(R.id.trip_root);
+        View toolbar = findViewById(R.id.trip_toolbar);
+        WindowInsetsControllerCompat controller = WindowCompat.getInsetsController(getWindow(), root);
+        controller.setAppearanceLightStatusBars(false);
+        boolean night = (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK)
+                == Configuration.UI_MODE_NIGHT_YES;
+        controller.setAppearanceLightNavigationBars(!night);
+        int top = toolbar.getPaddingTop();
+        ViewCompat.setOnApplyWindowInsetsListener(root, (view, insets) -> {
+            Insets safe = insets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
+            root.setPadding(safe.left, 0, safe.right, safe.bottom);
+            toolbar.setPadding(toolbar.getPaddingLeft(), top + safe.top, toolbar.getPaddingRight(), toolbar.getPaddingBottom());
+            return WindowInsetsCompat.CONSUMED;
+        });
+        ViewCompat.requestApplyInsets(root);
+    }
+
+    // La città appartiene alla fermata, non alla posizione corrente dell'utente.
+    static void applyCityHeader(View root, Intent intent) {
+        HomeCityResolver.City city = HomeCityResolver.resolve(
+                intent.getDoubleExtra(Linee.STOP_LATITUDE, Double.NaN),
+                intent.getDoubleExtra(Linee.STOP_LONGITUDE, Double.NaN));
+        int image;
+        int name;
+        switch (city) {
+            case BOLOGNA: image = R.drawable.bb_home_bologna_panorama; name = R.string.bb_home_city_bologna; break;
+            case IMOLA: image = R.drawable.bb_home_imola_panorama; name = R.string.bb_home_city_imola; break;
+            case FERRARA: image = R.drawable.bb_home_ferrara_panorama; name = R.string.bb_home_city_ferrara; break;
+            default: image = R.drawable.bb_home_neutral_panorama; name = R.string.app_name;
+        }
+        ((ImageView) root.findViewById(R.id.trip_panorama)).setImageResource(image);
+        ((TextView) root.findViewById(R.id.trip_city)).setText(name);
+    }
+
+    private void configureBannerSize() {
+        View root = findViewById(R.id.trip_root);
+        int imageWidth = Integer.parseInt(getString(R.string.widthImageBanner));
+        int imageHeight = Integer.parseInt(getString(R.string.heightImageBanner));
+        int maxHeight = Math.round(180 * getResources().getDisplayMetrics().density);
+        root.addOnLayoutChangeListener((view, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> {
+            int width = view.getWidth() - view.getPaddingLeft() - view.getPaddingRight();
+            int height = view.getHeight() - view.getPaddingBottom();
+            if (width <= 0 || height <= 0) return;
+            int desiredHeight = TripPresentation.bannerHeight(width, height, imageWidth, imageHeight, maxHeight);
+            android.view.ViewGroup.LayoutParams params = bannerImageView.getLayoutParams();
+            if (params.height != desiredHeight) {
+                params.height = desiredHeight;
+                bannerImageView.setLayoutParams(params);
+            }
+        });
+    }
+
     private void startSlideshow() {
 
         slideshowRunnable = new Runnable() {
             @Override
             public void run() {
+                if (isFinishing() || isDestroyed()) return;
                 String url = baseUrlBanner + currentIndex + extensionImageBanner;
                 long sixHourSignature = System.currentTimeMillis() / (cacheLifeInHours * 60 * 60 * 1000);
                 AppLogger.debug("SLIDESHOW", "Carico immagine: " + url);
@@ -192,6 +229,7 @@ public class Corsa extends AppCompatActivity {
                         .into(new CustomTarget<Drawable>() {
                             @Override
                             public void onResourceReady(@NonNull Drawable resource, @Nullable Transition<? super Drawable> transition) {
+                                if (isFinishing() || isDestroyed()) return;
                                 bannerImageView.setImageDrawable(resource);
                                 bannerImageView.setVisibility(ImageView.VISIBLE);
                                 advanceIndex();
@@ -206,8 +244,12 @@ public class Corsa extends AppCompatActivity {
                             @Override
                             public void onLoadFailed(@Nullable Drawable errorDrawable) {
                                 Log.d("SLIDESHOW", "Immagine non trovata: " + url);
+                                if (isFinishing() || isDestroyed()) return;
+                                boolean firstImageMissing = currentIndex == 0;
                                 currentIndex = 0;
-                                handler.post(slideshowRunnable); // Nessun delay su errore
+                                // Come prima, ricomincia da imm0 quando termina la sequenza.
+                                // Se manca anche imm0, evita un ciclo di richieste senza attesa.
+                                handler.postDelayed(slideshowRunnable, firstImageMissing ? delayMillis : 0);
                             }
                         });
             }
@@ -293,14 +335,14 @@ public class Corsa extends AppCompatActivity {
             stopButton.setVisibility(View.VISIBLE);
 ;        }
         if (totale < inArrivingText) {
-            timer.setText("IN ARRIVO");
-            timer.setTextColor(Color.GREEN);
+            timer.setText(R.string.bb_trip_arriving);
+            timer.setTextColor(ContextCompat.getColor(context, R.color.bb_trip_arriving));
             //stopButton.setVisibility(View.GONE);
         } else {
             String ore = String.format("%02d", totale / 3600L);
             String minuti = String.format("%02d", (totale % 3600) / 60L);
             String secondi = String.format("%02d", (totale % 3600) % 60L);
-            timer.setTextColor(Color.BLUE);
+            timer.setTextColor(ContextCompat.getColor(context, R.color.bb_home_accent));
             timer.setText(ore + ":" + minuti + ":" + secondi);
         }
     }
@@ -319,14 +361,4 @@ public class Corsa extends AppCompatActivity {
         cron.play();
     }
 
-    private String cut(String value, int max) {
-        if (StringUtils.isNotBlank(value)) {
-            if (value.length() > max) {
-                return value.substring(0, max) + "...";
-            } else {
-                return value;
-            }
-        }
-        return "";
-    }
 }

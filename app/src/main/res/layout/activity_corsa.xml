@@ -1,77 +1,117 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/trip_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:orientation="vertical"
     android:keepScreenOn="true"
-    tools:context=".Corsa">
+    android:background="@drawable/bb_home_page_background">
 
     <LinearLayout
-        android:id="@+id/autobusW"
+        android:id="@+id/trip_toolbar"
         android:layout_width="match_parent"
-        android:layout_height="250dp"
-        android:background="@drawable/bus"
-        android:orientation="vertical"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
-
-        <Button
-            android:id="@+id/stopBooking"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/close" />
-
-        <TextView
-            android:id="@+id/descrizioneVeicoloInArrivo"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginLeft="5dp"
-            android:text="AUTOBUS XX CON PEDANA"
-            android:textColor="#5D4037"
-            android:textSize="50dp"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="parent" />
+        android:layout_height="wrap_content"
+        android:minHeight="56dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="10dp"
+        android:paddingBottom="10dp"
+        android:background="@drawable/bb_home_header">
+        <ImageView android:layout_width="32dp" android:layout_height="32dp"
+            android:importantForAccessibility="no" app:srcCompat="@drawable/bb_home_ic_bus"
+            app:tint="@color/bb_home_header_text" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:layout_marginStart="12dp"
+            android:text="@string/app_name" android:textColor="@color/bb_home_header_text"
+            android:fontFamily="sans-serif-medium" android:textSize="23sp" />
     </LinearLayout>
 
-    <TextView
-        android:id="@+id/timer"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="--:--:--"
-        android:textSize="85dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/autobusW"
-        app:layout_constraintVertical_bias="0.22" />
+    <ScrollView android:id="@+id/trip_scroll"
+        android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:fillViewport="true" android:scrollbarStyle="insideOverlay">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical">
+            <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+                <ImageView android:id="@+id/trip_panorama" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:adjustViewBounds="true"
+                    android:maxHeight="156dp" android:scaleType="centerCrop"
+                    android:importantForAccessibility="no" app:srcCompat="@drawable/bb_home_neutral_panorama" />
+                <TextView android:id="@+id/trip_city" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:layout_gravity="bottom|start"
+                    android:layout_marginStart="16dp" android:layout_marginBottom="10dp"
+                    android:background="@drawable/bb_home_city_badge" android:drawableStart="@drawable/bb_home_ic_pin"
+                    android:drawablePadding="4dp" android:gravity="center_vertical"
+                    android:paddingStart="10dp" android:paddingEnd="14dp" android:paddingTop="4dp" android:paddingBottom="4dp"
+                    android:text="@string/app_name" android:textColor="@color/bb_home_header_text"
+                    android:fontFamily="sans-serif-medium" android:textSize="14sp" />
+            </FrameLayout>
 
-    <TextView
-        android:id="@+id/fermata"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/atTheStopText"
-        android:textSize="25dp"
-        android:layout_marginStart="25dp"
-        app:layout_constraintTop_toBottomOf="@+id/timer"
-        app:layout_constraintLeft_toLeftOf="@+id/timer"
-        />
-    <ImageView
-        android:id="@+id/bannerImageView"
-        android:layout_width="0dp"
-        android:layout_height="137dp"
-        android:layout_marginBottom="0dp"
-        android:visibility="gone"
-        android:adjustViewBounds="true"
-        android:scaleType="centerCrop"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
-    <Button
-        android:id="@+id/stopBeep"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/stopBeep"
-        app:layout_constraintTop_toBottomOf="@+id/fermata"
-        app:layout_constraintRight_toRightOf="@+id/timer"/>
-</androidx.constraintlayout.widget.ConstraintLayout>
+            <LinearLayout android:id="@+id/autobusW" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp" android:layout_marginTop="12dp"
+                android:orientation="horizontal" android:gravity="center_vertical" android:padding="14dp"
+                android:elevation="2dp" android:background="@drawable/bb_home_card_surface">
+                <ImageView android:layout_width="44dp" android:layout_height="44dp" android:padding="10dp"
+                    android:background="@drawable/bb_home_icon_background" android:importantForAccessibility="no"
+                    app:srcCompat="@drawable/bb_home_ic_bus" app:tint="@color/bb_home_accent" />
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                    android:layout_marginStart="12dp" android:orientation="vertical">
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="@string/bb_trip_following" android:textColor="@color/bb_home_muted" android:textSize="14sp" />
+                    <TextView android:id="@+id/trip_line" android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-medium" android:textSize="28sp" android:textColor="@color/bb_home_accent"
+                        android:accessibilityHeading="true" />
+                    <TextView android:id="@+id/descrizioneVeicoloInArrivo" android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:textSize="16sp" android:textColor="@color/bb_home_text" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/trip_timer_card" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginStart="16dp" android:layout_marginEnd="16dp" android:layout_marginTop="12dp"
+                android:layout_marginBottom="12dp" android:padding="16dp" android:orientation="vertical"
+                android:gravity="center" android:elevation="2dp" android:background="@drawable/bb_home_card_surface">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="@string/bb_trip_eta" android:textSize="16sp" android:gravity="center"
+                    android:textColor="@color/bb_home_muted" />
+                <androidx.appcompat.widget.AppCompatTextView android:id="@+id/timer"
+                    android:layout_width="match_parent" android:layout_height="96dp"
+                    android:gravity="center" android:maxLines="1" android:includeFontPadding="false"
+                    android:fontFamily="sans-serif-condensed" android:textStyle="bold" android:fontFeatureSettings="tnum"
+                    android:text="@string/bb_trip_timer_placeholder" android:textColor="@color/bb_home_accent"
+                    android:textSize="72sp" app:autoSizeTextType="uniform" app:autoSizeMinTextSize="16sp"
+                    app:autoSizeMaxTextSize="76sp" app:autoSizeStepGranularity="1sp" />
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginBottom="12dp"
+                    android:background="@color/bb_home_border" android:importantForAccessibility="no" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:gravity="center" android:text="@string/bb_trip_stop" android:textColor="@color/bb_home_muted" android:textSize="14sp" />
+                <TextView android:id="@+id/fermata" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:gravity="center" android:layout_marginTop="4dp" android:textColor="@color/bb_home_text"
+                    android:fontFamily="sans-serif-medium" android:textSize="20sp" />
+                <TextView android:id="@+id/trip_stop_address" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:gravity="center" android:layout_marginTop="4dp" android:textColor="@color/bb_home_muted"
+                    android:textSize="14sp" android:visibility="gone" />
+                <androidx.appcompat.widget.AppCompatButton android:id="@+id/stopBeep"
+                    android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp"
+                    android:layout_marginTop="12dp" android:padding="10dp" android:textAllCaps="false"
+                    android:textSize="15sp" android:text="@string/stopBeep" android:textColor="@color/bb_home_accent"
+                    android:background="@drawable/bb_home_button_secondary" android:backgroundTint="@null"
+                    app:backgroundTint="@null" android:visibility="gone" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <androidx.appcompat.widget.AppCompatButton android:id="@+id/stopBooking"
+        android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="50dp"
+        android:layout_marginStart="16dp" android:layout_marginEnd="16dp" android:layout_marginTop="4dp"
+        android:layout_marginBottom="8dp" android:padding="10dp" android:gravity="center"
+        android:text="@string/close" android:textSize="16sp" android:textAllCaps="false" android:fontFamily="sans-serif-medium"
+        android:textColor="@color/bb_home_on_primary" android:background="@drawable/bb_home_button_primary"
+        android:backgroundTint="@null" app:backgroundTint="@null" android:elevation="2dp" />
+
+    <ImageView android:id="@+id/bannerImageView" android:layout_width="match_parent" android:layout_height="120dp"
+        android:scaleType="fitCenter" android:visibility="gone" android:focusable="true" android:clickable="true"
+        android:contentDescription="@string/bb_trip_banner" />
+</LinearLayout>
