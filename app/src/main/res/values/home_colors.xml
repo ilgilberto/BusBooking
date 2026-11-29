@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bb_home_background">#EAE6F9</color>
+    <color name="bb_home_surface">#FFFFFF</color>
+    <color name="bb_home_row">#F4F1FA</color>
+    <color name="bb_home_text">#181331</color>
+    <color name="bb_home_muted">#625978</color>
+    <color name="bb_home_accent">#4B19B6</color>
+    <color name="bb_home_primary">#5322C6</color>
+    <color name="bb_home_on_primary">#FFFFFF</color>
+    <color name="bb_home_border">#D7CFEA</color>
+    <color name="bb_home_icon_background">#E8DFFA</color>
+    <color name="bb_home_ripple">#205322C6</color>
+    <color name="bb_home_header_start">#382090</color>
+    <color name="bb_home_header_end">#452197</color>
+    <color name="bb_home_header_text">#FFFFFF</color>
+    <color name="bb_home_city_background">#D9361D67</color>
+    <color name="bb_home_disabled_background">#E6E2EC</color>
+    <color name="bb_home_disabled_text">#746C82</color>
+    <color name="bb_home_background_top">#B1A0E1</color>
+    <color name="bb_home_background_middle">#F2EFFC</color>
+    <color name="bb_home_background_bottom">#EAE6F9</color>
+    <color name="bb_home_header_middle">#6932CC</color>
+    <color name="bb_home_surface_start">#FFFFFF</color>
+    <color name="bb_home_surface_end">#F9F8FE</color>
+    <color name="bb_home_row_start">#F7F5FD</color>
+    <color name="bb_home_row_end">#ECE8F9</color>
+    <color name="bb_home_icon_start">#EFE8FF</color>
+    <color name="bb_home_icon_end">#DDD0FA</color>
+    <color name="bb_home_primary_start">#7929DF</color>
+    <color name="bb_home_primary_end">#4417A9</color>
+    <color name="bb_home_button_start">#FFFFFF</color>
+    <color name="bb_home_button_end">#F0ECFA</color>
+    <color name="bb_home_search_border">#CBC2E5</color>
+</resources>

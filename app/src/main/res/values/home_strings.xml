@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bb_home_intro">Tap Start to find nearby stops using GPS. You can also use No GPS or open your favorites.</string>
+    <string name="bb_home_start">Start</string>
+    <string name="bb_home_no_gps">No GPS</string>
+    <string name="bb_home_favorites">Favorites</string>
+    <string name="bb_home_search">Search stops…</string>
+    <string name="bb_home_city">Bologna</string>
+    <string name="bb_home_no_stops">No nearby stops found.</string>
+    <string name="bb_home_no_matches">No stops match your search.</string>
+    <string name="bb_home_load_error">Unable to load stops. Try Start or No GPS again.</string>
+    <string name="bb_home_stop_code">Stop %1$s</string>
+    <string name="bb_home_favorite_detail">%1$s · %2$s</string>
+    <string name="bb_home_open_stop">%1$s, %2$s</string>
+</resources>

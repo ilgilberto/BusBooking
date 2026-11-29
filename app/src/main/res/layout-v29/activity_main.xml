@@ -1,88 +1,281 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/home_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bcolor_helper"
+    android:orientation="vertical"
+    android:background="@drawable/bb_home_page_background"
+    android:focusableInTouchMode="true"
     tools:context=".MainActivity">
 
-    <!-- Guideline verticale a 20dp -->
-    <androidx.constraintlayout.widget.Guideline
-        android:id="@+id/guidelineStart"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        app:layout_constraintGuide_begin="20dp" />
-
-    <ImageView
-        android:id="@+id/header"
+    <!-- La status bar e le safe area vengono gestite da MainActivity. -->
+    <LinearLayout
+        android:id="@+id/home_toolbar"
         android:layout_width="match_parent"
-        android:layout_height="68dp"
-        android:adjustViewBounds="true"
-        android:paddingTop="0dp"
-        android:scaleType="fitXY"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:srcCompat="@mipmap/busbologna" />
-
-    <TextView
-        android:id="@+id/helper"
-        android:layout_width="240dp"
         android:layout_height="wrap_content"
-        android:fontFamily="cursive"
-        android:textSize="30sp"
-        android:textColor="@color/color_helper"
-        android:text="@string/introducing"
-        android:justificationMode="inter_word"
-        app:layout_constraintStart_toStartOf="@id/guidelineStart"
-        app:layout_constraintTop_toBottomOf="@id/header" />
+        android:minHeight="56dp"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:paddingTop="12dp"
+        android:paddingBottom="12dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:background="@drawable/bb_home_header">
 
-    <ScrollView
-        android:id="@+id/display"
-        android:layout_width="240dp"
-        android:layout_height="667dp"
-        android:layout_marginTop="1dp"
-        android:scrollbarStyle="insideInset"
-        app:layout_constraintStart_toStartOf="@id/guidelineStart"
-        app:layout_constraintTop_toBottomOf="@id/header">
+        <ImageView
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:importantForAccessibility="no"
+            android:contentDescription="@null"
+            app:srcCompat="@drawable/bb_home_ic_bus"
+            app:tint="@color/bb_home_header_text" />
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="12dp"
+            android:fontFamily="sans-serif-medium"
+            android:text="@string/app_name"
+            android:textColor="@color/bb_home_header_text"
+            android:textSize="23sp"
+            android:accessibilityHeading="true" />
+    </LinearLayout>
 
+    <LinearLayout
+        android:id="@+id/home_column"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_gravity="center_horizontal"
+        android:orientation="vertical">
+
+        <ScrollView
+            android:id="@+id/display"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:fillViewport="true"
+            android:clipToPadding="false"
+            android:scrollbarStyle="insideOverlay">
+
+            <LinearLayout
+                android:id="@+id/home_scroll_content"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+                    <ImageView
+                        android:id="@+id/header"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:adjustViewBounds="true"
+                        android:maxHeight="180dp"
+                        android:scaleType="centerCrop"
+                        android:contentDescription="@null"
+                        android:importantForAccessibility="no"
+                        app:srcCompat="@drawable/bb_home_bologna_panorama" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="bottom|start"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginBottom="10dp"
+                        android:background="@drawable/bb_home_city_badge"
+                        android:drawableStart="@drawable/bb_home_ic_pin"
+                        android:drawablePadding="4dp"
+                        android:gravity="center_vertical"
+                        android:paddingStart="10dp"
+                        android:paddingEnd="14dp"
+                        android:paddingTop="4dp"
+                        android:paddingBottom="4dp"
+                        android:text="@string/bb_home_city"
+                        android:fontFamily="sans-serif-medium"
+                        android:textColor="@color/bb_home_header_text"
+                        android:textSize="14sp" />
+                </FrameLayout>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginEnd="16dp"
+                    android:layout_marginTop="12dp"
+                    android:layout_marginBottom="8dp"
+                    app:cardBackgroundColor="@color/bb_home_surface"
+                    app:cardCornerRadius="20dp"
+                    android:clipToOutline="true"
+                    app:cardElevation="2dp"
+                    app:strokeWidth="0dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:background="@drawable/bb_home_card_surface"
+                        android:padding="12dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"
+                            android:paddingBottom="12dp">
+                            <ImageView
+                                android:layout_width="38dp"
+                                android:layout_height="38dp"
+                                android:background="@drawable/bb_home_icon_background"
+                                android:padding="7dp"
+                                android:importantForAccessibility="no"
+                                android:contentDescription="@null"
+                                app:srcCompat="@drawable/bb_home_ic_bus"
+                                app:tint="@color/bb_home_accent" />
+                            <TextView
+                                android:id="@+id/home_section_title"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:layout_marginStart="10dp"
+                                android:fontFamily="sans-serif-medium"
+                                android:text="@string/selectStop"
+                                android:textSize="20sp"
+                                android:textColor="@color/bb_home_text"
+                                android:accessibilityHeading="true" />
+                        </LinearLayout>
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/home_search_container"
+                            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="10dp"
+                            android:visibility="gone"
+                            app:hintEnabled="false"
+                            app:boxBackgroundColor="@color/bb_home_surface"
+                            app:boxStrokeColor="@color/bb_home_search_stroke"
+                            app:boxCornerRadiusTopStart="14dp"
+                            app:boxCornerRadiusTopEnd="14dp"
+                            app:boxCornerRadiusBottomStart="14dp"
+                            app:boxCornerRadiusBottomEnd="14dp"
+                            app:startIconDrawable="@drawable/bb_home_ic_search"
+                            app:startIconTint="@color/bb_home_muted"
+                            app:endIconMode="clear_text"
+                            app:endIconTint="@color/bb_home_muted">
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/home_search"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:minHeight="48dp"
+                                android:hint="@string/bb_home_search"
+                                android:textColor="@color/bb_home_text"
+                                android:textColorHint="@color/bb_home_muted"
+                                android:textSize="16sp"
+                                android:singleLine="true"
+                                android:inputType="text"
+                                android:imeOptions="actionDone"
+                                android:saveEnabled="false" />
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                        <TextView
+                            android:id="@+id/helper"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:paddingStart="4dp"
+                            android:paddingEnd="4dp"
+                            android:paddingBottom="8dp"
+                            android:text="@string/bb_home_intro"
+                            android:textColor="@color/bb_home_muted"
+                            android:textSize="16sp"
+                            android:accessibilityLiveRegion="polite" />
+                        <ProgressBar
+                            android:id="@+id/home_progress"
+                            android:layout_width="32dp"
+                            android:layout_height="32dp"
+                            android:layout_gravity="center_horizontal"
+                            android:layout_marginBottom="8dp"
+                            android:indeterminateTint="@color/bb_home_accent"
+                            android:visibility="gone"
+                            android:importantForAccessibility="no" />
+                        <LinearLayout
+                            android:id="@+id/fermate"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- Su finestre molto basse il footer viene spostato nel contenuto scorrevole. -->
         <LinearLayout
-            android:id="@+id/fermate"
+            android:id="@+id/home_actions"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical" />
-    </ScrollView>
-
-    <Button
-        android:id="@+id/button"
-        android:layout_width="113dp"
-        android:layout_height="84dp"
-        android:layout_marginStart="20dp"
-        android:onClick="gps"
-        android:text="@string/startButton"
-        android:textSize="14sp"
-        app:layout_constraintStart_toEndOf="@id/display"
-        app:layout_constraintTop_toBottomOf="@id/header" />
-
-    <Button
-        android:id="@+id/favorites"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="88dp"
-        android:onClick="favorites"
-        android:text="@string/startButtonFavorites"
-        app:layout_constraintTop_toBottomOf="@+id/button"
-        app:layout_constraintStart_toStartOf="@id/button" />
-
-    <Button
-        android:id="@+id/NOGPS"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="88dp"
-        android:onClick="nogps"
-        android:text="@string/startButtonNoGps"
-        app:layout_constraintTop_toBottomOf="@+id/favorites"
-        app:layout_constraintStart_toStartOf="@id/favorites" />
-
-</androidx.constraintlayout.widget.ConstraintLayout>
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="12dp"
+            android:orientation="vertical"
+            android:background="@android:color/transparent">
+            <LinearLayout
+                android:id="@+id/home_action_row"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/button"
+                    style="@style/Widget.BusBooking.Home.PrimaryButton"
+                    android:background="@drawable/bb_home_button_primary"
+                    app:backgroundTint="@null"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/bb_home_start"
+                    android:contentDescription="@string/startButton"
+                    app:icon="@drawable/bb_home_ic_play" />
+                <LinearLayout
+                    android:id="@+id/home_secondary_actions"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="horizontal">
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/favorites"
+                        style="@style/Widget.BusBooking.Home.SecondaryButton"
+                    android:background="@drawable/bb_home_button_secondary"
+                    app:backgroundTint="@null"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/bb_home_favorites"
+                        app:icon="@drawable/bb_home_ic_star" />
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/NOGPS"
+                        style="@style/Widget.BusBooking.Home.SecondaryButton"
+                    android:background="@drawable/bb_home_button_secondary"
+                    app:backgroundTint="@null"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="8dp"
+                        android:text="@string/bb_home_no_gps"
+                        app:icon="@drawable/bb_home_ic_no_gps" />
+                </LinearLayout>
+            </LinearLayout>
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/home_map"
+                style="@style/Widget.BusBooking.Home.MapButton"
+                    android:background="@drawable/bb_home_button_map"
+                    app:backgroundTint="@null"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/view_stops_on_map"
+                android:visibility="gone"
+                app:icon="@drawable/bb_home_ic_map" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

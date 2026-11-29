@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bb_home_intro">Tocca Inizia per trovare le fermate vicine con il GPS. Puoi anche usare Senza GPS o aprire i tuoi preferiti.</string>
+    <string name="bb_home_start">Inizia</string>
+    <string name="bb_home_no_gps">Senza GPS</string>
+    <string name="bb_home_favorites">Preferiti</string>
+    <string name="bb_home_search">Cerca fermata…</string>
+    <string name="bb_home_city">Bologna</string>
+    <string name="bb_home_no_stops">Nessuna fermata trovata nelle vicinanze.</string>
+    <string name="bb_home_no_matches">Nessuna fermata corrisponde alla ricerca.</string>
+    <string name="bb_home_load_error">Impossibile caricare le fermate. Riprova con Inizia o Senza GPS.</string>
+    <string name="bb_home_stop_code">Codice %1$s</string>
+    <string name="bb_home_favorite_detail">%1$s · %2$s</string>
+    <string name="bb_home_open_stop">%1$s, %2$s</string>
+</resources>
