@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bb_lines_choose">Seleziona la corsa che vuoi seguire</string>
+    <string name="bb_lines_stop_detail">Fermata %1$s · %2$s</string>
+    <string name="bb_lines_line">Linea %1$s</string>
+    <string name="bb_lines_loading">Caricamento dati fermata…</string>
+    <string name="bb_lines_error">Impossibile caricare le corse.</string>
+    <string name="bb_lines_empty">Nessuna corsa disponibile.</string>
+    <string name="bb_lines_live">In tempo reale · satellite</string>
+    <string name="bb_lines_scheduled">Orario programmato</string>
+    <string name="bb_lines_add_favorite">Aggiungi ai preferiti</string>
+    <string name="bb_lines_remove_favorite">Rimuovi dai preferiti</string>
+    <string name="bb_lines_follow">Ti fornirò assistenza sull’arrivo del %1$s</string>
+    <string name="bb_lines_scheduled_notice">Orario solo da tabellone, non da satellite</string>
+    <string name="bb_lines_no_more">Non sono previste altre corse per oggi</string>
+    <string name="bb_lines_unknown">Tipo orario non disponibile</string>
+</resources>

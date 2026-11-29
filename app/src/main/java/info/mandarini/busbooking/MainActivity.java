@@ -528,7 +528,8 @@ public class MainActivity extends AppCompatActivity implements LocationListener 
             if (favorite) {
                 favoritesPopUp(MainActivity.this, stop);
             } else {
-                goToStopDetail(MainActivity.this, stop.codice, stop.descrizione, stop.ubicazione);
+                goToStopDetail(MainActivity.this, stop.codice, stop.descrizione, stop.ubicazione,
+                        stop.latitudine, stop.longitudine);
             }
         });
         stopList.addView(row);
@@ -640,7 +641,8 @@ public class MainActivity extends AppCompatActivity implements LocationListener 
         // Navigazione verso dettaglio fermata
         btnGo.setOnClickListener(v -> {
             dialog.dismiss();
-            goToStopDetail(MainActivity.this, fermata.codice, fermata.descrizione, fermata.ubicazione);
+            goToStopDetail(MainActivity.this, fermata.codice, fermata.descrizione, fermata.ubicazione,
+                    fermata.latitudine, fermata.longitudine);
         });
 
         dialog.show();
@@ -648,11 +650,29 @@ public class MainActivity extends AppCompatActivity implements LocationListener 
 
 
     static void goToStopDetail(Context context, String codiceFermata, String denominazione, String ubicazione) {
-        Toast.makeText(context, "Caricamento dati fermata", Toast.LENGTH_LONG).show();
+        Double lat = null;
+        Double lon = null;
+        // Corsa riapre il dettaglio dopo l'assistenza: recupera le coordinate originali.
+        if (context instanceof Corsa) {
+            Intent source = ((Corsa) context).getIntent();
+            if (codiceFermata != null && codiceFermata.equals(source.getStringExtra(Corsa.FERMATA))) {
+                lat = source.getDoubleExtra(Linee.STOP_LATITUDE, Double.NaN);
+                lon = source.getDoubleExtra(Linee.STOP_LONGITUDE, Double.NaN);
+            }
+        }
+        goToStopDetail(context, codiceFermata, denominazione, ubicazione, lat, lon);
+    }
+
+    static void goToStopDetail(Context context, String codiceFermata, String denominazione,
+                               String ubicazione, Double lat, Double lon) {
         Intent lineeIntent = new Intent(context,Linee.class);
         lineeIntent.putExtra(Linee.FERMATA, codiceFermata);
         lineeIntent.putExtra(Linee.NOME, denominazione);
         lineeIntent.putExtra(Linee.DOVE, ubicazione);
+        if (lat != null && lon != null && HomeStopPresentation.validCoordinates(lat, lon)) {
+            lineeIntent.putExtra(Linee.STOP_LATITUDE, lat.doubleValue());
+            lineeIntent.putExtra(Linee.STOP_LONGITUDE, lon.doubleValue());
+        }
         context.startActivity(lineeIntent);
     }
 

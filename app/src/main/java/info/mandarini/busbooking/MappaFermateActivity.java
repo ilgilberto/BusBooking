@@ -526,7 +526,8 @@ public class MappaFermateActivity extends AppCompatActivity {
     }
 
     private void openStopDetail(Fermata f) {
-        MainActivity.goToStopDetail(this, f.codice, f.descrizione, f.ubicazione);
+        MainActivity.goToStopDetail(this, f.codice, f.descrizione, f.ubicazione,
+                f.latitudine, f.longitudine);
     }
 
     private int dp(float value) {

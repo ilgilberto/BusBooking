@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bb_lines_choose">Select the trip you want to follow</string>
+    <string name="bb_lines_stop_detail">Stop %1$s · %2$s</string>
+    <string name="bb_lines_line">Line %1$s</string>
+    <string name="bb_lines_loading">Loading stop data…</string>
+    <string name="bb_lines_error">Unable to load trips.</string>
+    <string name="bb_lines_empty">No trips available.</string>
+    <string name="bb_lines_live">Live · satellite</string>
+    <string name="bb_lines_scheduled">Scheduled time</string>
+    <string name="bb_lines_add_favorite">Add to favorites</string>
+    <string name="bb_lines_remove_favorite">Remove from favorites</string>
+    <string name="bb_lines_follow">Tracking arrival of %1$s</string>
+    <string name="bb_lines_scheduled_notice">Scheduled time only, not tracked by satellite</string>
+    <string name="bb_lines_no_more">No more trips scheduled for today</string>
+    <string name="bb_lines_unknown">Time type unavailable</string>
+</resources>
