@@ -1,10 +1,12 @@
 package info.mandarini.busbooking;
 
 import androidx.activity.OnBackPressedCallback;
+import androidx.annotation.DrawableRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.StringRes;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.content.res.AppCompatResources;
 import androidx.core.app.ActivityCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -17,6 +19,8 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.content.res.Configuration;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.TransitionDrawable;
 import android.location.Location;
 import android.location.LocationListener;
 import android.location.LocationManager;
@@ -61,6 +65,7 @@ public class MainActivity extends AppCompatActivity implements LocationListener 
     private static final String HOME_REQUEST_TAG = "home_stops";
     private static final int MAX_CONTENT_WIDTH_DP = 720;
     private static final int MIN_SCROLL_HEIGHT_DP = 220;
+    private static final int CITY_CROSSFADE_MS = 500;
 
     private LocationManager locationManager = null;
     static Double latitude;
@@ -80,6 +85,9 @@ public class MainActivity extends AppCompatActivity implements LocationListener 
     private LinearLayout stopList;
     private ScrollView scroll;
     private TextView sectionTitle;
+    private TextView cityBadge;
+    private ImageView cityPanorama;
+    private HomeCityResolver.City displayedCity = HomeCityResolver.City.NEUTRAL;
     private TextView helper;
     private ProgressBar progress;
     private View searchContainer;
@@ -130,6 +138,8 @@ public class MainActivity extends AppCompatActivity implements LocationListener 
         actionRow = findViewById(R.id.home_action_row);
         secondaryActions = findViewById(R.id.home_secondary_actions);
         sectionTitle = findViewById(R.id.home_section_title);
+        cityBadge = findViewById(R.id.home_city_badge);
+        cityPanorama = findViewById(R.id.header);
         helper = findViewById(R.id.helper);
         progress = findViewById(R.id.home_progress);
         stopList = findViewById(R.id.fermate);
@@ -161,6 +171,54 @@ public class MainActivity extends AppCompatActivity implements LocationListener 
             return false;
         });
         root.requestFocus();
+    }
+
+    /** Aggiorna la grafica anche quando e' aperto l'elenco dei preferiti. */
+    void updateCityHeader(Double latitude, Double longitude) {
+        HomeCityResolver.City city = HomeCityResolver.resolve(latitude, longitude);
+        if (city == displayedCity) {
+            return;
+        }
+        // Si usano sempre le risorse originali, evitando TransitionDrawable annidati.
+        Drawable previous = AppCompatResources.getDrawable(this, cityPanoramaRes(displayedCity));
+        Drawable next = AppCompatResources.getDrawable(this, cityPanoramaRes(city));
+        displayedCity = city;
+        cityBadge.setText(cityNameRes(city));
+        if (previous != null && next != null && android.animation.ValueAnimator.areAnimatorsEnabled()) {
+            TransitionDrawable transition = new TransitionDrawable(new Drawable[]{previous, next});
+            transition.setCrossFadeEnabled(true);
+            cityPanorama.setImageDrawable(transition);
+            transition.startTransition(CITY_CROSSFADE_MS);
+        } else {
+            cityPanorama.setImageResource(cityPanoramaRes(city));
+        }
+    }
+
+    @DrawableRes
+    private static int cityPanoramaRes(HomeCityResolver.City city) {
+        switch (city) {
+            case BOLOGNA: return R.drawable.bb_home_bologna_panorama;
+            case IMOLA: return R.drawable.bb_home_imola_panorama;
+            case FERRARA: return R.drawable.bb_home_ferrara_panorama;
+            default: return R.drawable.bb_home_neutral_panorama;
+        }
+    }
+
+    @StringRes
+    private static int cityNameRes(HomeCityResolver.City city) {
+        switch (city) {
+            case BOLOGNA: return R.string.bb_home_city_bologna;
+            case IMOLA: return R.string.bb_home_city_imola;
+            case FERRARA: return R.string.bb_home_city_ferrara;
+            default: return R.string.app_name;
+        }
+    }
+
+    private boolean hasLocationPermission() {
+        return ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION)
+                == PackageManager.PERMISSION_GRANTED
+                || ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION)
+                == PackageManager.PERMISSION_GRANTED;
     }
 
     private void configureInsets() {
@@ -276,6 +334,11 @@ public class MainActivity extends AppCompatActivity implements LocationListener 
     @Override
     protected void onResume() {
         super.onResume();
+        if (hasLocationPermission()) {
+            updateCityHeader(latitude, longitude);
+        } else {
+            updateCityHeader(null, null);
+        }
         if (this.providerId != null) {
             prepareStart(this.providerId);
             this.providerId = null;
@@ -310,7 +373,7 @@ public class MainActivity extends AppCompatActivity implements LocationListener 
             return;
         } else if (ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED
                 && ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
-            ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.ACCESS_FINE_LOCATION}, 123);
+            ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION}, 123);
             this.providerId = providerId;
             return;
         }
@@ -597,6 +660,7 @@ public class MainActivity extends AppCompatActivity implements LocationListener 
     public void onLocationChanged(@NonNull Location location) {
         latitude=location.getLatitude();
         longitude=location.getLongitude();
+        updateCityHeader(latitude, longitude);
         execStart(longitude,latitude);
     }
 

@@ -5,7 +5,9 @@
     <string name="bb_home_no_gps">Senza GPS</string>
     <string name="bb_home_favorites">Preferiti</string>
     <string name="bb_home_search">Cerca fermata…</string>
-    <string name="bb_home_city">Bologna</string>
+    <string name="bb_home_city_bologna">Bologna</string>
+    <string name="bb_home_city_imola">Imola</string>
+    <string name="bb_home_city_ferrara">Ferrara</string>
     <string name="bb_home_no_stops">Nessuna fermata trovata nelle vicinanze.</string>
     <string name="bb_home_no_matches">Nessuna fermata corrisponde alla ricerca.</string>
     <string name="bb_home_load_error">Impossibile caricare le fermate. Riprova con Inizia o Senza GPS.</string>
