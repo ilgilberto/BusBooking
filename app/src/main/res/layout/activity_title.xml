@@ -1,56 +1,119 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/bb_intro_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@drawable/bb_intro_background"
     android:keepScreenOn="true"
+    android:orientation="vertical"
     tools:context=".TitleActivity">
 
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/fig"
-    android:orientation="vertical"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent">
-    <TextView
-        android:id="@+id/latosuperiore"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight=".5"
-        android:background="#04AE1D"
-        />
-
-    <ImageView
-        android:id="@+id/logo"
+    <LinearLayout
+        android:id="@+id/bb_intro_header"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="#11B635"
-        android:src="@mipmap/titolo" />
+        android:background="@drawable/bb_intro_header"
+        android:gravity="center_vertical"
+        android:minHeight="64dp"
+        android:orientation="horizontal"
+        android:paddingStart="20dp"
+        android:paddingTop="12dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="16dp">
 
-    <TextView
+        <ImageView
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:importantForAccessibility="no"
+            app:srcCompat="@drawable/bb_intro_ic_bus" />
+
+        <View
+            android:layout_width="1dp"
+            android:layout_height="30dp"
+            android:layout_marginStart="12dp"
+            android:layout_marginEnd="12dp"
+            android:background="#90FFFFFF"
+            android:importantForAccessibility="no" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fontFamily="sans-serif-medium"
+            android:text="@string/app_name"
+            android:textColor="@android:color/white"
+            android:textSize="26sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <ScrollView
+        android:id="@+id/bb_intro_scroll"
         android:layout_width="match_parent"
-        android:background="#3EDA91"
         android:layout_height="0dp"
-        android:layout_weight=".5"
-        />
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:clipToPadding="false">
 
+        <LinearLayout
+            android:id="@+id/bb_intro_body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center_vertical"
+            android:paddingStart="14dp"
+            android:paddingTop="14dp"
+            android:paddingEnd="14dp"
+            android:paddingBottom="18dp"
+            android:clipChildren="false"
+            android:clipToPadding="false">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/bb_intro_privacy"
+                style="@style/Widget.BusBooking.Intro.Button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_marginEnd="8dp"
+                android:onClick="readPrivacyRules"
+                android:text="@string/privacy"
+                app:icon="@drawable/bb_intro_ic_privacy" />
+
+            <ImageView
+                android:id="@+id/bb_intro_artwork"
+                android:layout_width="match_parent"
+                android:layout_height="260dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="12dp"
+                android:contentDescription="@string/bb_intro_artwork_description"
+                android:scaleType="fitCenter"
+                android:src="@drawable/bb_intro_artwork" />
+
+            <TextView
+                android:id="@+id/bb_intro_tagline"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_marginEnd="8dp"
+                android:layout_marginBottom="16dp"
+                android:gravity="center"
+                android:fontFamily="sans-serif-medium"
+                android:text="@string/bb_intro_tagline"
+                android:textColor="@color/bb_intro_text"
+                android:textSize="17sp"
+                android:textStyle="bold|italic" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/bb_intro_instructions"
+                style="@style/Widget.BusBooking.Intro.Button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_marginEnd="8dp"
+                android:onClick="downloadInstructions"
+                android:text="@string/instructions"
+                app:icon="@drawable/bb_intro_ic_download" />
+        </LinearLayout>
+    </ScrollView>
 </LinearLayout>
-
-    <Button
-        android:layout_width="match_parent"
-        android:layout_height="50dp"
-        android:contentDescription="@string/instructions"
-        android:onClick="downloadInstructions"
-        android:text="@string/instructions"
-        app:layout_constraintBottom_toBottomOf="@+id/fig"
-        app:layout_constraintStart_toStartOf="parent" />
-
-    <Button
-        android:layout_width="match_parent"
-        android:layout_height="50dp"
-        android:contentDescription="@string/privacy"
-        android:onClick="readPrivacyRules"
-        android:text="@string/privacy"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
-</androidx.constraintlayout.widget.ConstraintLayout>

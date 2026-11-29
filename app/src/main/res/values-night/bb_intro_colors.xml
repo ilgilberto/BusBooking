@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bb_intro_top">#292044</color>
+    <color name="bb_intro_middle">#201A35</color>
+    <color name="bb_intro_bottom">#241D39</color>
+    <color name="bb_intro_text">#E1CFFF</color>
+</resources>
